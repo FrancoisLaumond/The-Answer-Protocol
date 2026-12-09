@@ -1,0 +1,49 @@
+{
+  "start": "loc.square",
+  "quests": [
+    {"id": "fetch_herbs", "giver": "npc.baker", "type": "fetch", "target": "item.herbs", "count": 1,
+    "description": "Bring me the herbs from the Dark Forest", "reward": "Full health", "reward_hp": 100},
+    {"id": "defeat_wolves", "giver": "npc.guard", "type": "defeat", "target": "npc.wolf", "count": 2,
+    "description": "Defeat two wolves in the Dark Forest", "reward": "30 HP", "reward_hp": 30}
+  ],
+  "rooms": [
+    {"id": "loc.square", "name": "Village Square", "description": "A bustling square with cobblestone paths.",
+     "exits": {"north": "loc.bakery", "west": "loc.tavern", "east": "loc.market", "south": "loc.gate"},
+     "items": ["item.notice_board"], "npcs": ["npc.guard"]},
+    {"id": "loc.bakery", "name": "Village Bakery", "description": "A warm bakery filled with the scent of fresh bread.",
+     "exits": {"south": "loc.square", "west": "loc.library"},
+     "items": ["item.bread"], "npcs": ["npc.baker"]},
+    {"id": "loc.library", "name": "Old Library", "description": "Dusty shelves stretch up to the ceiling.",
+     "exits": {"east": "loc.bakery", "south": "loc.tavern"},
+     "items": [], "npcs": ["npc.librarian"]},
+    {"id": "loc.tavern", "name": "The Prancing Pony", "description": "A cozy tavern filled with warmth and laughter.",
+     "exits": {"north": "loc.library", "east": "loc.square"},
+     "items": ["item.healing_potion"], "npcs": []},
+    {"id": "loc.market", "name": "Market Stalls", "description": "Colorful stalls line a narrow street.",
+     "exits": {"west": "loc.square"},
+     "items": [], "npcs": []},
+    {"id": "loc.gate", "name": "Village Gate", "description": "A heavy wooden gate opens onto the wild road.",
+     "exits": {"north": "loc.square", "south": "loc.forest"},
+     "items": [], "npcs": []},
+    {"id": "loc.forest", "name": "Dark Forest", "description": "Tall trees block most of the light.",
+     "exits": {"north": "loc.gate", "south": "loc.cave"},
+     "items": ["item.herbs"], "npcs": ["npc.wolf"]},
+    {"id": "loc.cave", "name": "Goblin Cave", "description": "A damp cave that smells of smoke.",
+     "exits": {"north": "loc.forest"},
+     "items": ["item.rusty_key"], "npcs": ["npc.goblin"]}
+  ],
+  "items": [
+    {"id": "item.herbs", "name": "Herbs", "description": "Fresh and green herbs.", "obtainable": true},
+    {"id": "item.bread", "name": "Loaf of Bread", "description": "A warm loaf of bread.", "obtainable": true},
+    {"id": "item.healing_potion", "name": "Healing Potion", "description": "A strong potion that restores health.", "obtainable": true},
+    {"id": "item.rusty_key", "name": "Rusty Key", "description": "An old key covered in rust.", "obtainable": true},
+    {"id": "item.notice_board", "name": "Notice Board", "description": "A wooden board covered in notices.", "obtainable": false}
+  ],
+  "npcs": [
+    {"id": "npc.guard", "name": "Village Guard", "dialogue": ["Stay safe, traveler.", "The roads can be dangerous."], "hp": 20, "hostile": false},
+    {"id": "npc.baker", "name": "Baker", "dialogue": ["Welcome to my bakery!", "Fresh bread every morning."], "hp": 15, "hostile": false},
+    {"id": "npc.librarian", "name": "Librarian", "dialogue": ["Shh... please keep your voice down."], "hp": 10, "hostile": false},
+    {"id": "npc.wolf", "name": "Wolf", "dialogue": ["Grrr..."], "hp": 25, "hostile": true},
+    {"id": "npc.goblin", "name": "Goblin", "dialogue": ["Grrr... go away!"], "hp": 30, "hostile": true}
+  ]
+}
